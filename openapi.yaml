@@ -1,0 +1,63 @@
+openapi: 3.1.0
+info:
+  title: Mininstagram API
+  description: API for uploading, listing images.
+  version: 1.0.0
+
+servers:
+  - url: https://localhost:4000
+
+paths:
+  /api/gallery:
+    get:
+      summary: Get all images with signed URLs
+      tags:
+        - Images
+      responses:
+        '200':
+          description: List of images
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Image"
+  
+  /api/upload:
+    post:
+      summary: Upload multiple images
+      tags:
+        - Images
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                images:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Upload response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Image"
+
+components:
+  schemas:
+    Image:
+      type: object
+      properties:
+        originalName:
+          type: string
+        mimeType:
+          type: string
+        size:
+          type: integer
+        presignedUrl:
+          type: string
